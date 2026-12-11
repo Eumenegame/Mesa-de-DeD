@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesa de D&D 5e</title>
+<!-- ▸ Fonte Alegreya (Google Fonts). Se estiver sem internet, o navegador usa Georgia, sem prejuízo. -->
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ▸ O build.py substitui o marcador abaixo pelo conteúdo de estilo.css. */
+{{ESTILO}}
+</style>
+</head>
+<body>
+<!-- ▸ CONTEÚDO. A página é uma só: a tela inicial (#h) e uma section para cada aba. As sections começam vazias e os scripts as preenchem (funções draw*). -->
+<main>
+<header class="cab"><h1>Mesa de D&amp;D 5e</h1>
+<p class="s">Ficha e história do personagem, monstros do Mestre e mapas. Tudo é salvo neste aparelho.</p><div class="orn" aria-hidden="true"></div></header>
+<!-- ▸ Botão "Início" (aparece depois de escolher Jogador ou Mestre). A classe np significa "não imprimir". -->
+<div class="np" id="vt" hidden><button class="b o" id="inicio">← Início</button></div>
+<!-- ▸ ABAS. data-t = id da section que o botão abre; data-rl = papel dono da aba (j Jogador, m Mestre). Para criar uma aba nova: um botão aqui, uma section vazia abaixo e uma função draw* no script. -->
+<nav hidden><button data-t="c" data-rl="j">Personagem</button><button data-t="m" data-rl="m">Monstros</button><button data-t="mm" data-rl="m">Manual dos Monstros</button><button data-t="en" data-rl="m">Encontros</button><button data-t="p" data-rl="m">Mapas</button><button data-t="s" data-rl="j">Magias</button><button data-t="d" data-rl="m">Diário</button><button data-t="i" data-rl="m">Itens mágicos</button><button data-t="f" data-rl="j">Ficha ilustrada</button><button data-t="dd" data-rl="j">Dados</button><button data-t="dd" data-rl="m">Dados</button></nav>
+<!-- ▸ Tela inicial: escolha entre Jogador e Mestre. -->
+<section id="h" class="sec on"><h2>Quem está usando a mesa?</h2><div class="hm"><button data-papel="j"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z M24 15 33 30H15Z M24 15V3 M24 15 6 13.5 M24 15l18-1.5 M33 30l9 4.5 M33 30 24 45 M15 30l-9 4.5 M15 30l9 15"/></svg><b>Jogador</b><span>Ficha de personagem, história, magias e a ficha ilustrada para imprimir.</span></button><button data-papel="m"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V17h4v5h4v-5h4v5h4v-5h4v5h4v-5h4v26Z M20 43V32a4 4 0 0 1 8 0v11"/></svg><b>Mestre</b><span>Criador de monstros, mapas e sorteio de itens mágicos.</span></button></div></section>
+<!-- ▸ Seções das abas (vazias): c Personagem, m Monstros, p Mapas, s Magias, i Itens, d Diário, mm Manual dos Monstros, en Encontros, f Ficha ilustrada. -->
+<section id="dd" class="sec"></section>
+<section id="c" class="sec"></section>
+<section id="m" class="sec"></section>
+<section id="p" class="sec"></section>
+<section id="s" class="sec"></section>
+<section id="i" class="sec"></section>
+<section id="d" class="sec"></section>
+<section id="mm" class="sec"></section>
+<section id="en" class="sec"></section>
+<section id="f" class="sec"></section>
+</main>
+<!-- ▸ O build.py coloca aqui, em ordem alfabética, todos os arquivos da pasta js/ (cada um dentro de um script). A ordem dos nomes (00, 01, 02, 03...) é a ordem de carregamento. -->
+{{SCRIPTS}}
+</body>
+</html>

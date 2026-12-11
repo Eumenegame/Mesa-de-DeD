@@ -1,0 +1,184 @@
+/* ▸ CORES E MEDIDAS. Tudo usa estas variáveis: --bg fundo, --card caixas, --ink texto, --acc cor de destaque (vinho), --line bordas, --mut texto apagado. */
+/*   Para mudar o visual do programa inteiro, é aqui. O padding usa a área segura do celular (entalhe e barra). */
+:root{--bg:#efe6d2;--card:#faf5e8;--ink:#2a1d12;--acc:#7c2a2a;--gold:#a9792a;--line:#d3c3a3;--mut:#6b5a45;--onacc:#fbf3df;--ft:Cinzel,'Palatino Linotype',Georgia,serif;--sh:0 1px 0 rgba(255,255,255,.7) inset,0 2px 8px rgba(70,45,10,.13);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ▸ MODO ESCURO: se o aparelho está no escuro, as mesmas variáveis ganham cores escuras. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16110d;--card:#221a14;--ink:#eadfc9;--acc:#e3b866;--gold:#c9a24d;--line:#4a3b2d;--mut:#b8a68a;--onacc:#1a130d;--sh:0 1px 0 rgba(255,255,255,.05) inset,0 2px 10px rgba(0,0,0,.45);color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:.2em 0 .1em}h2{font-size:1.25rem;margin:1em 0 .4em;color:var(--acc)}
+p.s{color:var(--mut);margin:0 0 .8em}
+/* ▸ ABAS: a barra de navegação e o botão da aba ativa (.on). */
+nav{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}
+nav button.on{color:var(--acc);border-color:var(--acc)}
+nav[hidden],nav button[hidden],#vt[hidden]{display:none}
+/* ▸ TELA INICIAL: os dois cartões grandes (Jogador e Mestre). */
+.hm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.hm button{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;padding:22px 20px;cursor:pointer}
+.hm button:hover{border-color:var(--acc)}.hm b{display:block;font-size:1.6rem;color:var(--acc);margin-bottom:4px}.hm span{color:var(--mut)}
+/* ▸ GRADE DE CAMPOS (.g): organiza os campos do formulário em colunas que se ajustam à largura da tela. */
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+/* ▸ CAMPOS: rótulo pequeno, caixas de texto, listas e áreas de texto. */
+label{display:block;font-size:.85rem;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:5px 7px}
+textarea{min-height:80px}
+/* ▸ BOTÕES: .b é o botão cheio; .b.o é o botão só com contorno. */
+button.b{font:inherit;font-weight:700;background:var(--acc);color:var(--bg);border:0;border-radius:5px;padding:7px 14px;cursor:pointer;margin:4px 6px 4px 0}
+button.b.o{background:none;color:var(--acc);border:1px solid var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* ▸ ATRIBUTOS: a fileira de 6 caixas (FOR a CAR) usada na ficha e no monstro. */
+.ab{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center}
+.ab div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:6px}
+.ab b{display:block;font-size:1.5rem}
+.ab input{text-align:center;padding:3px}
+/* ▸ PERÍCIAS e resistências em duas colunas; ○ vazio, ● quando há proficiência. */
+.sk{columns:2 220px;gap:20px}
+.sk span{display:block;cursor:pointer;padding:1px 0}
+.sk span.p::before{content:"● ";color:var(--acc)}.sk span::before{content:"○ ";color:var(--mut)}
+/* ▸ CAIXA padrão (.box) usada em resultados, cartões e listas; .warn é o aviso em destaque. */
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:10px}
+.warn{color:var(--acc);font-weight:700}
+/* ▸ BLOCO DE ESTATÍSTICAS do monstro (faixa de cor à esquerda). */
+.stat{border-left:4px solid var(--acc)}
+.stat h3{margin:0;font-size:1.4rem}.stat i{color:var(--mut)}
+.stat hr{border:0;border-top:1px solid var(--line)}
+/* ▸ CANVAS dos mapas: ocupa a largura e não deixa o toque rolar a página enquanto você desenha. */
+canvas{width:100%;height:auto;border:1px solid var(--line);touch-action:none;background:#000;display:block}
+/* ▸ BOTÕES DE FERRAMENTAS (pincel do mapa, ferramentas do mapa por imagem); .on é a ferramenta escolhida. */
+.tl button{margin:3px 4px 3px 0;padding:5px 9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:5px;font:inherit;cursor:pointer}
+.tl button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+/* ▸ SEÇÕES: só a que tem a classe "on" aparece. É assim que as abas funcionam. */
+.sec{display:none}.sec.on{display:block}
+/* ▸ FICHA ILUSTRADA: .fh é a folha (imagem de fundo + valores por cima). Os valores usam a unidade cqw (largura da folha), */
+/*   então o tamanho da letra acompanha a folha em qualquer tela. .f é qualquer valor posicionado por porcentagem; .hb é o painel de habilidades. */
+.fh{position:relative;container-type:inline-size;max-width:924px;margin:0 auto 14px;color:#2b1a0d;page-break-after:always}
+.fh img{width:100%;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* ▸ Posicionamento dos valores da ficha: o ponto (left, top) é o centro do texto; .f.l alinha pela esquerda. */
+.f{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
+.f.l{transform:translateY(-50%)}
+.fh textarea.f{transform:none;white-space:pre-wrap;background:transparent;border:0;resize:none;padding:0;font:inherit;color:#2b1a0d;font-size:1.4cqw;line-height:2.03cqw;min-height:0}
+.fh input.f{width:auto;background:transparent;border:0;text-align:center;font:inherit;font-weight:700;color:#2b1a0d;padding:0}
+.hb{position:absolute;overflow:auto;font-size:1.35cqw;line-height:2.03cqw}.hb h2{font-size:1.4cqw;line-height:2.03cqw;margin:0}
+/* ▸ IMPRESSÃO: some com abas, botões e tudo marcado com .np (não imprimir), e deixa o fundo branco. */
+@media print{nav,button,.np{display:none!important}body{background:#fff;color:#000}}
+/* ▸ Ajustes menores: atributos do monstro em colunas, botões de compra de pontos, texto do diário que cresce sozinho e listas expansíveis. */
+.ab2{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+.pt{display:flex;justify-content:center;align-items:center;gap:6px}
+.pt button.b{margin:0;padding:2px 10px}
+.ab small{display:block;color:var(--mut)}
+.dtx{min-height:160px;field-sizing:content;resize:vertical}
+details.box>summary{cursor:pointer;font-size:1.05rem;margin-bottom:6px}
+/* ▸ TELA DOS JOGADORES (aberta com #tela): fundo preto e só o mapa em tela cheia. */
+body.pj{margin:0;background:#000}body.pj main,body.pj nav,body.pj #vt{display:none!important}
+#pj{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center}
+#pj canvas{width:100vw;height:100vh;object-fit:contain}#pjm{position:absolute;color:#9aa;font:20px/1.4 sans-serif;margin:0}
+/* ▸ TEMA VISUAL "PERGAMINHO E COURO". Tudo abaixo refina o visual sem mudar a estrutura: as regras daqui vencem as de cima por virem depois. */
+/*   Para trocar o clima do programa, mude as cores no topo do arquivo (:root); o resto acompanha. Os títulos usam a fonte Cinzel (--ft). */
+body{background:radial-gradient(1100px 520px at 50% -8%,rgba(255,255,255,.55),transparent 62%),var(--bg);line-height:1.55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:radial-gradient(1000px 500px at 50% -10%,rgba(201,162,77,.10),transparent 62%),var(--bg)}}
+h1,h2,h3{font-family:var(--ft);font-weight:700;letter-spacing:.03em}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:.1em 0 .1em;color:var(--acc);text-wrap:balance}
+h2{font-size:1.15rem;border-bottom:1px solid var(--line);padding-bottom:.2em}
+/* ▸ Cabeçalho: título e um filete dourado com losango no meio (a classe orn). */
+.cab{text-align:center;padding:6px 0 0}.cab p.s{margin:0;max-width:60ch;margin-inline:auto}
+.orn{height:16px;margin:8px 0 4px;position:relative;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent) center/100% 1px no-repeat}
+.orn::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 12px;background:var(--bg);color:var(--gold);font-size:12px;line-height:1}
+/* ▸ Abas: barra fixa no topo ao rolar, com rolagem lateral no celular, letras em versalete e filete dourado embaixo. */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--gold);margin:0 -4px 16px;padding:0 4px}
+nav::-webkit-scrollbar{display:none}
+nav button{font-family:var(--ft);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;padding:12px 11px 9px;white-space:nowrap;border-bottom-width:3px}
+nav button:hover{color:var(--acc)}
+/* ▸ Tela inicial: dois cartões grandes com ícone, centralizados; sobem um pouco ao passar o mouse. */
+.hm{gap:18px;margin-top:14px}
+.hm button{text-align:center;border:1px solid var(--gold);border-left:1px solid var(--gold);border-radius:12px;padding:28px 22px;box-shadow:var(--sh),inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--line);transition:transform .16s,box-shadow .16s}
+.hm button:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 8px 20px rgba(70,45,10,.22),inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--acc)}
+.hm b{font-family:var(--ft);font-size:1.45rem;letter-spacing:.05em}
+.hm svg{display:block;margin:0 auto 10px;width:58px;height:58px;color:var(--acc);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+/* ▸ Caixas, campos e botões. */
+.box{border-radius:10px;box-shadow:var(--sh);border-color:var(--line)}
+label{font-weight:700;letter-spacing:.01em}
+input,select,textarea{border-radius:7px;padding:6px 9px;box-shadow:inset 0 1px 2px rgba(70,45,10,.10)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:2px solid color-mix(in srgb,var(--gold) 45%,transparent);outline-offset:0}
+button.b{background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 78%,#000));color:var(--onacc);border:1px solid var(--gold);border-radius:8px;padding:8px 16px;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:filter .12s,transform .12s}
+button.b:hover{filter:brightness(1.1)}button.b:active{transform:translateY(1px)}
+button.b.o{background:none;color:var(--acc);border:1px solid var(--acc);box-shadow:none}
+button.b.o:hover{background:color-mix(in srgb,var(--acc) 12%,transparent);filter:none}
+.tl button{border-radius:8px}.tl button.on{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+/* ▸ Atributos: cada um vira uma plaquinha com moldura dourada e números na fonte de título. */
+.ab div{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 88%,var(--line)));border:1px solid var(--gold);border-radius:12px 12px 18px 18px;font-family:var(--ft);font-size:.78rem;letter-spacing:.08em;box-shadow:var(--sh),inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--line)}
+.ab b{font-family:var(--ft);font-size:1.7rem;color:var(--acc);line-height:1.2}.ab input{font-family:Alegreya,Georgia,serif;letter-spacing:0}
+/* ▸ Bloco de estatísticas do monstro: no estilo dos livros, com filetes vermelhos em cima e embaixo. */
+.stat{border:1px solid var(--line);border-top:4px solid var(--acc);border-bottom:4px solid var(--acc);border-radius:4px;background:color-mix(in srgb,var(--card) 90%,#e8c98a)}
+.stat h3{font-family:var(--ft);color:var(--acc);font-size:1.45rem}
+.stat hr{border:0;height:2px;background:linear-gradient(90deg,var(--acc),transparent);margin:.55em 0}
+canvas{border-radius:8px}
+details.box>summary{font-family:var(--ft);font-size:.95rem;letter-spacing:.04em}
+@media (max-width:560px){main{padding:12px}.hm button{padding:22px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ▸ Acabamentos: texto dos campos em peso normal, fundo sem emenda, cartões da tela inicial do mesmo tamanho, sombra na barra de abas e botões menores dentro de caixas. */
+html{background:var(--bg)}
+body{min-height:100vh;background-repeat:no-repeat}
+label input,label select,label textarea{font-weight:400}
+.hm button{display:flex;flex-direction:column;align-items:center;justify-content:center}
+nav{box-shadow:0 7px 8px -8px rgba(70,45,10,.35)}
+.box button.b{padding:5px 12px;font-size:.92rem}
+/* ▸ A ficha ilustrada mantém o visual próprio: campos transparentes, sem moldura nem sombra do tema. */
+.fh input.f,.fh textarea.f{box-shadow:none;border-radius:0;padding:0;background:transparent;border:0;outline:0}
+.hb h2{border:0;padding:0;letter-spacing:0}
+/* ▸ FICHA ILUSTRADA: texto alinhado às linhas pautadas da folha (as linhas são 2,03 cqw uma da outra). Cores próprias, sempre escuras sobre o pergaminho,
+/*   mesmo no modo escuro do programa. Se o painel de habilidades tiver texto demais, a classe ap usa letra menor (duas linhas por pauta). */
+.fh{--acc:#7c2a2a;--ink:#2b1a0d;--mut:#5a4a38;--line:#b9a47c;--card:#faf5e8}
+.fh .hb h2{color:#7c2a2a}
+.hb.ap{font-size:1.05cqw;line-height:1.015cqw}.hb.ap h2{font-size:1.15cqw;line-height:1.015cqw}
+/* ▸ IMPRESSÃO DA FICHA ILUSTRADA: sem cabeçalho nem molduras do programa, cada página da ficha ocupa uma folha A4 inteira (sem folha em branco sobrando). */
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  .cab,.orn{display:none!important}
+  main{padding:0!important;max-width:none!important}
+  .fh{width:205mm;max-width:205mm;margin:2mm auto 0;break-after:page;page-break-after:always}
+  .fh+.fh{break-after:auto;page-break-after:auto}
+}
+/* ▸ DADOS (aba e botão flutuante): a mesa é um canvas 16:9; embaixo ficam o resultado, os botões de dados, a expressão e o histórico. */
+.dd canvas{display:block;width:100%;aspect-ratio:16/9;max-height:46vh;border-radius:12px;border:1px solid var(--gold);box-shadow:var(--sh);touch-action:manipulation}
+.dres{min-height:5.2em;text-align:center;margin:10px 0}
+.dtot{font-family:var(--ft);font-size:2.6rem;line-height:1.1;color:var(--acc)}.dtot.crit{color:#b8860b;text-shadow:0 0 12px rgba(255,200,60,.6)}.dtot.falha{color:#b02a2a}
+.dbar,.dlin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0}
+.dbar .b{min-width:3.4em}
+.dlin input{flex:1 1 12em;max-width:20em;text-align:center;font-size:1.15rem;font-weight:700}
+.dh{display:flex;gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}.dh .b{padding:2px 9px}
+.dg{font-family:var(--ft);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:10px 0 4px}
+#drapb .b{margin:3px 4px 3px 0}
+/* ▸ Botão flutuante e painel dos dados: ficam por cima de todas as telas, acima da barra de baixo do celular. */
+#dfab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);background:var(--acc);color:var(--onacc);box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#dfab svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#dfab[hidden],#dfl[hidden]{display:none}
+#dfl{position:fixed;right:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:30;width:min(96vw,560px);max-height:calc(100vh - 110px);overflow:auto;background:var(--bg);border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:10px 12px}
+#dfl .dfh{display:flex;justify-content:space-between;align-items:center;font-family:var(--ft);color:var(--acc)}
+/* ▸ Campo de nível com botões − e +: os três lado a lado, com o número no meio. */
+.stp{display:flex;gap:6px;align-items:stretch}.stp input{text-align:center;min-width:3.2em;flex:1}.stp .b{padding:4px 14px;margin:0;font-size:1.1rem}
+/* ▸ EMBLEMA DA CLASSE E ÍCONES DE ARMAS: a medalha redonda com moldura dourada (.mdl), o ícone pequeno ao lado de cada arma (.aic) e a linha do resumo do personagem (.idl). */
+.mdl{display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle;border-radius:50%;color:var(--acc);background:radial-gradient(circle,var(--card) 58%,color-mix(in srgb,var(--card) 80%,var(--gold)));box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3px var(--gold),0 1px 3px rgba(0,0,0,.25)}
+.mdl .ic,.aic .ic{display:block}.aic{display:inline-flex;vertical-align:middle;color:var(--acc);margin-right:7px}
+.idl{display:flex;gap:14px;align-items:center}
+/* ▸ MODELOS DE FICHA A, B, C e D (todas as regras começam com .fm para não misturar com o resto do programa). Gerados a partir dos modelos aprovados em PDF. */
+.fm .pg{--ink:#1b1b1b;--ac:#111;--bd:#222;--ln:#c4c4c4;--bg:#fff;--cd:transparent;--mut:#555;--onac:#fff;width:210mm;height:297mm;padding:9mm;display:flex;flex-direction:column;gap:3mm;page-break-after:always;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font:8.6pt/1.25 "Alegreya Sans",Arial,sans-serif,sans-serif} .fm h4{margin:0 0 1.3mm;font:700 6.6pt Cinzel,Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)} .fm small{display:block;font:600 5.6pt Cinzel,Georgia,serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)} .fm small.sub{margin:1.4mm 0 0} .fm .bx{border:.3mm solid var(--bd);border-radius:1.6mm;padding:2mm 2.4mm;background:var(--cd);min-height:0} .fm .fill{flex:1} .fm .cols{flex:1;display:grid;gap:3mm;min-height:0} .fm .col{display:flex;flex-direction:column;gap:3mm;min-height:0} .fm .id{display:grid;grid-template-columns:2.3fr 1fr 1fr 1fr;gap:1.2mm 3.4mm} .fm .id .nm{grid-row:span 2;align-self:end} .fm .id div>span:not(.mdl){display:block;border-bottom:.25mm solid var(--ln);min-height:5mm;font-size:9pt;padding-top:.6mm} .fm .id .nm div>span{font:700 20pt/1.1 Cinzel,Georgia,serif;color:var(--ac);border-bottom-width:.4mm;padding:0} .fm .id .nm b{font-weight:700} .fm .atr{display:grid;grid-template-columns:repeat(6,1fr);gap:2.4mm} .fm .atr.v{grid-template-columns:1fr;gap:4.4mm} .fm .atr.g{grid-template-columns:repeat(3,1fr);gap:3.6mm 2mm} .fm .a{position:relative;border:.3mm solid var(--bd);border-radius:1.8mm;text-align:center;padding:1.4mm 0 3.6mm;background:var(--cd)} .fm .a b{display:block;font:700 17pt/1.15 Cinzel,Georgia,serif;color:var(--ac)} .fm .a i{position:absolute;left:50%;bottom:-2.6mm;transform:translateX(-50%);min-width:8mm;border:.3mm solid var(--bd);border-radius:5mm;background:var(--bg);font-style:normal;font-weight:700;font-size:8.6pt;line-height:4.8mm} .fm .ls div{display:flex;gap:1.6mm;align-items:center;border-bottom:.2mm solid var(--ln);padding:.3mm 0;font-size:8.2pt} .fm .ls u{text-decoration:none;font-weight:700;width:6.6mm;text-align:center;flex:none} .fm .ls em{color:var(--mut);font-size:7pt} .fm .o{display:inline-block;width:2.6mm;height:2.6mm;border:.3mm solid var(--bd);border-radius:50%;flex:none;vertical-align:-.4mm} .fm .o.fl{background:var(--ac)} .fm .kv{display:flex;justify-content:space-between;align-items:center;border-bottom:.2mm solid var(--ln);padding:.8mm 0} .fm .kv b{font-weight:700;font-size:10pt} .fm .cmb{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm} .fm .k{border:.3mm solid var(--bd);border-radius:1.8mm;text-align:center;padding:2mm 0 1.2mm;background:var(--cd)} .fm .k b{display:block;font:700 15pt/1.1 Cinzel,Georgia,serif;color:var(--ac)} .fm .k small{margin-top:.8mm} .fm .pvr{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin-bottom:1mm} .fm .pvr div{border:.25mm solid var(--ln);border-radius:1.2mm;text-align:center;padding:1mm 0;min-height:11mm} .fm .pvr b{font:700 14pt Cinzel,Georgia,serif;color:var(--ac)} .fm table{width:100%;border-collapse:collapse} .fm td,.fm th{border-bottom:.2mm solid var(--ln);height:5.6mm;padding:0 1mm;font-size:8.4pt} .fm th{font:600 5.8pt Cinzel,Georgia,serif;text-align:left;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)} .fm .t{border-bottom:.2mm solid var(--ln);min-height:5.2mm;font-size:8.4pt;padding-top:.8mm} .fm .coin{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin-bottom:1.6mm} .fm .coin div{border:.25mm solid var(--ln);border-radius:1.2mm;text-align:center;padding:.6mm 0;min-height:8mm} .fm .mg{font-size:8pt;line-height:1.35} .fm .lvs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:3mm;min-height:0} .fm .lv h4{display:flex;justify-content:space-between;align-items:center} .fm .lv h4 b{font:700 12pt Cinzel,Georgia,serif;margin-right:1.6mm} .fm .sl{display:flex;align-items:center;gap:.8mm} .fm .sl em{font:italic 6.6pt Alegreya,Georgia,serif;color:var(--mut);margin-left:1mm;text-transform:none;letter-spacing:0} .fm .lv .t{display:flex;gap:1.4mm;align-items:center} .fm .nt{grid-column:span 2} .fm .t-a h4{color:#111} .fm .t-a .id .nm div>span{color:#111} .fm .t-a .a b,.fm .t-a .k b,.fm .t-a .pvr b{color:#111} .fm .t-b{--bg:#f1e8d3;--cd:rgba(255,252,243,.6);--ac:#7c2a2a;--bd:#a9792a;--ln:#c9b78f;--mut:#6b5a45;--ink:#2a1d12;font-family:Alegreya,Georgia,serif;font-size:9.4pt;background:radial-gradient(150mm 110mm at 50% 0,#fbf4e2,transparent 70%),var(--bg);padding:11mm} .fm .t-b::before{content:"";position:absolute;inset:4mm;border:.4mm solid #a9792a;outline:.9mm double #a9792a;outline-offset:-1.7mm;pointer-events:none} .fm .t-b .bx,.fm .t-b .a,.fm .t-b .k{box-shadow:inset 0 0 0 .7mm var(--cd),inset 0 0 0 .9mm var(--ln)} .fm .t-b .id div>span:not(.mdl){font-size:10pt} .fm .t-b .id .nm div>span{font:700 21pt Cinzel,Georgia,serif} .fm .t-b h4{border-bottom:.2mm solid var(--ln);padding-bottom:.8mm} .fm .t-c{--ac:#1f3a5f;--bd:#1f3a5f;--ln:#b8c4d3;--mut:#4a5b73;font-size:7.8pt;padding:7mm;gap:2mm} .fm .t-c .cols,.fm .t-c .col{gap:2mm} .fm .t-c .bx{padding:1.2mm 1.8mm;border-radius:1mm} .fm .t-c h4{background:var(--ac);color:#fff;margin:-1.2mm -1.8mm 1mm;padding:.7mm 1.8mm;border-radius:.8mm .8mm 0 0} .fm .t-c .id .nm div>span{font-size:16pt} .fm .t-c .ls div{padding:.1mm 0;font-size:7.6pt} .fm .t-c td,.fm .t-c th{height:4.8mm;font-size:7.8pt} .fm .t-c .t{min-height:4.4mm;font-size:7.8pt} .fm .t-c .a b{font-size:14pt} .fm .t-c .k b{font-size:13pt} .fm .t-c .mg{font-size:7.6pt} .fm .t-d{--bg:#f4f6f8;--cd:#fff;--ac:#1d2733;--bd:#d3d9e0;--ln:#e1e6ec;--mut:#6a7683;--gd:#d9962b;padding:8mm} .fm .t-d .id{background:#1d2733;color:#fff;border-radius:3mm;padding:4.5mm 5mm} .fm .t-d .id small{color:#e8b866} .fm .t-d .id div>span:not(.mdl){color:#fff;border-color:#475465} .fm .t-d .id .nm div>span{color:#fff} .fm .t-d .bx{border-radius:3mm;box-shadow:0 .4mm 1.4mm rgba(20,30,50,.10)} .fm .t-d h4{border-left:1.2mm solid var(--gd);padding-left:1.8mm;color:var(--ac)} .fm .t-d .a,.fm .t-d .k{border-radius:2.6mm;border-top:1.3mm solid var(--gd);box-shadow:0 .4mm 1.4mm rgba(20,30,50,.10)} .fm .t-d .a i{border-color:var(--bd)} .fm .t-d .o.fl{background:var(--gd);border-color:var(--gd)} .fm .death{margin-top:1mm} .fm .death div{display:flex;justify-content:space-between;margin-top:.6mm;font-size:8.4pt} .fm .bx.fill{overflow:hidden} .fm .atr.v .a{display:flex;align-items:center;justify-content:space-between;padding:1.2mm 2.4mm} .fm .atr.v .a small{width:24mm;text-align:left;font-size:6pt} .fm .atr.v .a b{font-size:15pt;line-height:1} .fm .atr.v .a i{position:static;transform:none;min-width:9mm;text-align:center} .fm .atr.v{gap:2.2mm} .fm .ls div{padding:.12mm 0} .fm .t-a .ls div,.fm .t-d .ls div{font-size:8pt} .fm .id.sp{grid-template-columns:2.8fr 1.3fr .8fr .9fr} .fm .id.sp .nm div>span{font-size:13pt;white-space:nowrap;overflow:hidden} .fm .t-c .id.sp .nm div>span{font-size:12pt}
+.fm,.fm *{box-sizing:border-box}
+/* ▸ Moldura de tela de cada página (.fmw) e página em tamanho real (.fms): na tela a página é reduzida para caber (variável --k, calculada em fmEscala); na impressão volta ao tamanho A4 inteiro. */
+.fm .fmw{width:calc(210mm*var(--k,1));height:calc(297mm*var(--k,1));margin:0 auto 14px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.35);background:#fff}
+.fm .fms{width:210mm;height:297mm;transform:scale(var(--k,1));transform-origin:0 0}.fm .pg{page-break-after:auto}
+/* ▸ Campos editáveis dentro dos modelos (vida atual, moedas, equipamento, itens): sem moldura, herdam a letra do modelo. */
+.fm input,.fm textarea{font:inherit;color:inherit;background:transparent;border:0;outline:0;padding:0;margin:0;width:100%;box-shadow:none;border-radius:0;resize:none;text-align:center}
+.fm .pvr input{font:700 14pt Cinzel,Georgia,serif;color:var(--ac)}.fm .coin input{font-weight:700;padding-top:.6mm}
+.fm .tx,.fm textarea.tx{display:block;white-space:pre-wrap;overflow:hidden;text-align:left;font-size:8.4pt;line-height:5.2mm;min-height:10.4mm;background:repeating-linear-gradient(transparent 0,transparent 4.95mm,var(--ln) 4.95mm,var(--ln) 5.2mm)}
+.fm textarea.tx{height:var(--ta,34mm)}.fm .t-c{--ta:22mm}.fm .t-c .tx{line-height:4.4mm;font-size:7.6pt;background-image:repeating-linear-gradient(transparent 0,transparent 4.15mm,var(--ln) 4.15mm,var(--ln) 4.4mm)}
+.fm .bx.fill{overflow:hidden}.fm .id .nm{display:flex;align-items:flex-end;gap:3mm}.fm .id .nm>div{flex:1;min-width:0}.fm .lv{overflow:hidden}.fm .lv.dens .t{min-height:4.2mm;font-size:7.6pt;padding-top:.4mm}
+/* ▸ Emblema da classe e ícones das armas na cor do modelo. */
+.fm .mdl{color:var(--ac);background:var(--bg);box-shadow:inset 0 0 0 .5mm var(--bg),inset 0 0 0 .85mm var(--gd,var(--bd)),0 .2mm .6mm rgba(0,0,0,.25)}.fm .t-d .id .mdl{color:#d9962b;background:#26323f;box-shadow:inset 0 0 0 .5mm #26323f,inset 0 0 0 .85mm #d9962b}
+.fm .aic{color:var(--ac);margin-right:1.6mm}.fm .t-d .aic{color:#b8761a}
+@media print{.fm .fmw{width:210mm;height:296mm;margin:0;box-shadow:none;page-break-after:always;break-after:page}.fm .fmw:last-child{page-break-after:auto;break-after:auto}.fm .fms{transform:none}}
+
+
+.fm .t-a .ls div{font-size:7.6pt}
